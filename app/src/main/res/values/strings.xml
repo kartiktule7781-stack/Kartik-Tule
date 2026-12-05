@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">TULE STUDY AI</string>
+    <string name="brand_name">TULE TECHNOLOGIES</string>
+    <string name="tagline">Study Smart. Learn Better. Achieve More.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_ai_tutor">AI Tutor</string>
+    <string name="nav_planner">Planner</string>
+    <string name="nav_practice">Practice</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="continue_guest">Continue in Guest Mode</string>
+    <string name="ai_disclaimer">AI-generated practice &amp; study estimates are learning aids, not official HSC board papers or guaranteed marks.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+</resources>

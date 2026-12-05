@@ -1,0 +1,6 @@
+{
+  "name": "TULE STUDY AI",
+  "description": "AI-powered Maharashtra State Board HSC Class 12 Science (PCMB) study companion with Gemini AI Teacher, Smart Planner, Smart Alarms, Rain Focus Audio, MCQ & Mock Tests, and Analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

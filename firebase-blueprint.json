@@ -1,0 +1,176 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Maharashtra HSC Class 12 Science PCMB student profile and preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the student." },
+        "studentName": { "type": "string", "description": "Display name of the student." },
+        "studentClass": { "type": "string", "description": "Class level (Class 12 HSC)." },
+        "board": { "type": "string", "description": "Education board (Maharashtra State Board)." },
+        "stream": { "type": "string", "description": "Academic stream (Science PCMB)." },
+        "subjects": { "type": "array", "description": "Selected PCMB subjects." },
+        "preferredLanguage": { "type": "string", "enum": ["English", "Marathi"] },
+        "dailyTargetMinutes": { "type": "integer", "description": "Daily study goal in minutes." },
+        "studyStartHour": { "type": "integer", "description": "Preferred study window start hour (0-23)." },
+        "studyEndHour": { "type": "integer", "description": "Preferred study window end hour (0-23)." },
+        "examDateIso": { "type": "string", "description": "Target HSC exam date in YYYY-MM-DD format." },
+        "remindersEnabled": { "type": "boolean" },
+        "quietHoursEnabled": { "type": "boolean" },
+        "onboardingDone": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "userId",
+        "studentName",
+        "studentClass",
+        "board",
+        "stream",
+        "subjects",
+        "preferredLanguage",
+        "dailyTargetMinutes",
+        "studyStartHour",
+        "studyEndHour",
+        "examDateIso",
+        "remindersEnabled",
+        "quietHoursEnabled",
+        "onboardingDone",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Scheduled study task with priority and 3-attempt reminder counter.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string", "enum": ["PHYSICS", "CHEMISTRY", "MATHEMATICS", "BIOLOGY"] },
+        "chapter": { "type": "string" },
+        "topic": { "type": "string" },
+        "scheduledAtMillis": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "priority": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+        "taskType": { "type": "string", "enum": ["STUDY", "REVISION", "TEST"] },
+        "completed": { "type": "boolean" },
+        "reminderAttemptCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "subject",
+        "chapter",
+        "topic",
+        "scheduledAtMillis",
+        "durationMinutes",
+        "priority",
+        "taskType",
+        "completed",
+        "reminderAttemptCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Saved or AI-generated study note, summary, formula sheet, or flashcards.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string", "enum": ["PHYSICS", "CHEMISTRY", "MATHEMATICS", "BIOLOGY"] },
+        "chapter": { "type": "string" },
+        "title": { "type": "string" },
+        "noteType": { "type": "string", "enum": ["SHORT", "DETAILED", "SUMMARY", "FORMULAS", "FLASHCARDS", "PHOTO_NOTES", "USER"] },
+        "content": { "type": "string" },
+        "aiGenerated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "chapter", "title", "noteType", "content", "aiGenerated", "createdAt", "updatedAt"]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Completed MCQ practice or mock test summary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "mode": { "type": "string", "enum": ["MCQ_PRACTICE", "CHAPTER_TEST", "SUBJECT_TEST", "FULL_PCMB"] },
+        "subject": { "type": "string" },
+        "chapter": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "weakTopicsSummary": { "type": "string" },
+        "aiGenerated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "mode", "subject", "chapter", "difficulty", "score", "totalQuestions", "durationSeconds", "weakTopicsSummary", "aiGenerated", "createdAt", "updatedAt"]
+    },
+    "StudySessionLog": {
+      "title": "StudySessionLog",
+      "description": "Focused study session duration record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string", "enum": ["PHYSICS", "CHEMISTRY", "MATHEMATICS", "BIOLOGY"] },
+        "chapter": { "type": "string" },
+        "minutesStudied": { "type": "integer" },
+        "musicTrack": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "chapter", "minutesStudied", "musicTrack", "createdAt", "updatedAt"]
+    },
+    "SubjectChapterProgress": {
+      "title": "SubjectChapterProgress",
+      "description": "Student syllabus chapter completion and revision progress.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string", "enum": ["PHYSICS", "CHEMISTRY", "MATHEMATICS", "BIOLOGY"] },
+        "chapterNumber": { "type": "integer" },
+        "title": { "type": "string" },
+        "partLabel": { "type": "string" },
+        "completionPercent": { "type": "integer" },
+        "revisionCount": { "type": "integer" },
+        "customAdded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "chapterNumber", "title", "partLabel", "completionPercent", "revisionCount", "customAdded", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "User-scoped student profile and study preferences."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "User-scoped study planner tasks."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "User-scoped saved and AI-generated study notes."
+    },
+    "/users/{userId}/testAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/TestAttempt" },
+      "description": "User-scoped MCQ and mock test results."
+    },
+    "/users/{userId}/studyLogs/{logId}": {
+      "schema": { "$ref": "#/entities/StudySessionLog" },
+      "description": "User-scoped focus study session logs."
+    },
+    "/users/{userId}/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/SubjectChapterProgress" },
+      "description": "User-scoped HSC PCMB chapter mastery and custom syllabus entries."
+    }
+  }
+}
